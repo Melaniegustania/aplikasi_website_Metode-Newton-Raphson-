@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aplikasi Metode Newton-Raphson</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+
+font-family:Arial,Helvetica,sans-serif;
+
+background:linear-gradient(135deg,#FFE4EC,#FFC1D6,#FFB3C6,#FF8FAB);
+
+margin:0;
+
+padding:30px;
+
+}
+
+.container{
+
+max-width:1000px;
+
+margin:auto;
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+
+}
+
+h2{
+
+text-align:center;
+
+color:#D63384;
+
+margin-bottom:20px;
+
+}
+
+label{
+
+display:block;
+
+margin-top:15px;
+
+font-weight:bold;
+
+color:#555;
+
+}
+
+input{
+
+width:100%;
+
+padding:10px;
+
+border-radius:10px;
+
+border:2px solid #FFC1D6;
+
+margin-top:5px;
+
+font-size:15px;
+
+box-sizing:border-box;
+
+}
+
+input:focus{
+
+outline:none;
+
+border-color:#FF69B4;
+
+}
+
+button{
+
+width:100%;
+
+padding:12px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:12px;
+
+background:#FF4FA3;
+
+color:white;
+
+font-size:17px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#E91E63;
+
+}
+
+#hasil{
+
+margin-top:20px;
+
+background:#FFF0F5;
+
+padding:15px;
+
+border-left:6px solid hotpink;
+
+border-radius:10px;
+
+font-weight:bold;
+
+color:#C2185B;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+th{
+
+background:#FF69B4;
+
+color:white;
+
+padding:10px;
+
+}
+
+td{
+
+padding:8px;
+
+border:1px solid #ddd;
+
+text-align:center;
+
+}
+
+tr:nth-child(even){
+
+background:#FFF5F8;
+
+}
+
+canvas{
+
+margin-top:30px;
+
+}
+
+.footer{
+
+text-align:center;
+
+margin-top:20px;
+
+color:#777;
+
+font-size:13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌸 Aplikasi Metode Newton–Raphson 🌸</h2>
+
+<label>Fungsi f(x)</label>
+
+<input
+type="text"
+id="fx"
+value="x*x*x-2*x-5">
+
+<label>Turunan f'(x)</label>
+
+<input
+type="text"
+id="dfx"
+value="3*x*x-2">
+
+<label>Tebakan Awal (x₀)</label>
+
+<input
+type="number"
+id="x0"
+value="2">
+
+<label>Toleransi Error</label>
+
+<input
+type="number"
+id="tol"
+step="0.000001"
+value="0.0001">
+
+<label>Iterasi Maksimum</label>
+
+<input
+type="number"
+id="maxIter"
+value="100">
+
+<button onclick="hitung()">
+
+Hitung
+
+</button>
+
+<div id="hasil"></div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Iterasi</th>
+
+<th>x</th>
+
+<th>f(x)</th>
+
+<th>Error</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabel">
+
+</tbody>
+
+</table>
+
+<h3 style="text-align:center;color:#D63384;margin-top:40px;">
+📈 Grafik Error vs Iterasi
+</h3>
+
+<canvas id="grafikError"></canvas>
+
+<h3 style="text-align:center;color:#D63384;margin-top:40px;">
+📉 Grafik Nilai x vs Iterasi
+</h3>
+
+<canvas id="grafikX"></canvas>
+
+<div class="footer">
+
+Metode Numerik • Newton-Raphson Berbasis Web
+
+</div>
+
+</div>
+
+<script>
+
+let chartError;
+let chartX;
+function hitung(){
+
+    let fxText = document.getElementById("fx").value;
+    let dfxText = document.getElementById("dfx").value;
+    let x = parseFloat(document.getElementById("x0").value);
+    let tol = parseFloat(document.getElementById("tol").value);
+    let maxIter = parseInt(document.getElementById("maxIter").value);
+
+    let tabel = "";
+
+    let iterasiData = [];
+    let errorData = [];
+    let xData = [];
+
+    let error = 0;
+
+    for(let i=1; i<=maxIter; i++){
+
+        let fx = eval(fxText.replace(/x/g,`(${x})`));
+        let dfx = eval(dfxText.replace(/x/g,`(${x})`));
+
+        // validasi turunan
+        if(dfx==0){
+
+            alert("Turunan bernilai nol.\nMetode Newton-Raphson tidak dapat dilanjutkan.");
+
+            break;
+
+        }
+
+        let xBaru = x-(fx/dfx);
+
+        error=Math.abs(xBaru-x);
+
+        iterasiData.push(i);
+
+        errorData.push(error);
+
+        xData.push(xBaru);
+
+        tabel += `
+        <tr>
+
+        <td>${i}</td>
+
+        <td>${x.toFixed(6)}</td>
+
+        <td>${fx.toFixed(6)}</td>
+
+        <td>${error.toFixed(6)}</td>
+
+        </tr>
+        `;
+
+        x=xBaru;
+
+        // berhenti jika sudah memenuhi toleransi
+        if(error<tol){
+
+            break;
+
+        }
+
+    }
+
+    document.getElementById("tabel").innerHTML=tabel;
+
+    document.getElementById("hasil").innerHTML=
+
+    `
+    <b>✅ Akar Hampiran = ${x.toFixed(6)}</b><br>
+    Error Terakhir = ${error.toFixed(6)}<br>
+	Total Iterasi = ${iterasiData.length}
+    `;
+
+    gambarGrafikError(iterasiData,errorData);
+
+    gambarGrafikX(iterasiData,xData);
+
+}
+function gambarGrafikError(iterasiData, errorData){
+
+    const ctx = document.getElementById("grafikError");
+
+    if(chartError){
+        chartError.destroy();
+    }
+
+    chartError = new Chart(ctx,{
+
+        type:'line',
+
+        data:{
+
+            labels:iterasiData,
+
+            datasets:[{
+
+                label:'Error',
+
+                data:errorData,
+
+                borderWidth:2,
+
+                fill:false,
+
+                tension:0.3
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                title:{
+
+                    display:true,
+
+                    text:'Grafik Error terhadap Iterasi'
+
+                },
+
+                legend:{
+
+                    display:true
+
+                }
+
+            },
+
+            scales:{
+
+                x:{
+
+                    title:{
+
+                        display:true,
+
+                        text:'Iterasi'
+
+                    }
+
+                },
+
+                y:{
+
+                    title:{
+
+                        display:true,
+
+                        text:'Error'
+
+                    },
+
+                    beginAtZero:false
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+function gambarGrafikX(iterasiData, xData){
+
+    const ctx = document.getElementById("grafikX");
+
+    if(chartX){
+        chartX.destroy();
+    }
+
+    chartX = new Chart(ctx,{
+
+        type:'line',
+
+        data:{
+
+            labels:iterasiData,
+
+            datasets:[{
+
+                label:'Nilai x',
+
+                data:xData,
+
+                borderWidth:2,
+
+                fill:false,
+
+                tension:0.3
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                title:{
+
+                    display:true,
+
+                    text:'Grafik Nilai x terhadap Iterasi'
+
+                },
+
+                legend:{
+
+                    display:true
+
+                }
+
+            },
+
+            scales:{
+
+                x:{
+
+                    title:{
+
+                        display:true,
+
+                        text:'Iterasi'
+
+                    }
+
+                },
+
+                y:{
+
+                    title:{
+
+                        display:true,
+
+                        text:'Nilai x'
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+</script>
+
+</body>
+
+</html>
