@@ -1,0 +1,149 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #FFE4EC, #FFC1D6, #FFB3C6, #FF8FAB);
+  margin: 0;
+  padding: 30px 15px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+  text-align: center;
+  color: #D63384;
+  margin-top: 0;
+}
+
+.chart-title {
+  text-align: center;
+  color: #D63384;
+  margin-top: 40px;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .grid-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #555;
+  font-size: 14px;
+}
+
+.optional {
+  font-weight: normal;
+  color: #888;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #FFC1D6;
+  margin-top: 5px;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #FF4FA3;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 12px;
+  background: #FF4FA3;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #E91E63;
+  transform: translateY(-1px);
+}
+
+#hasil {
+  margin-top: 20px;
+  background: #FFF0F5;
+  padding: 15px 20px;
+  border-left: 6px solid #FF4FA3;
+  border-radius: 10px;
+  color: #C2185B;
+  line-height: 1.6;
+}
+
+.error-box {
+  background: #FFEBEE !important;
+  border-left-color: #D32F2F !important;
+  color: #B71C1C !important;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #FF69B4;
+  color: white;
+  padding: 12px;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid #F8BBD0;
+  text-align: center;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+tr:nth-child(even) {
+  background: #FFF5F8;
+}
+
+canvas {
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #777;
+  font-size: 13px;
+}

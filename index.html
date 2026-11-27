@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Metode Newton-Raphson</title>
+  
+  <!-- Menghubungkan ke file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Library Chart.js & Math.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+</head>
+<body onload="hitung()">
+
+  <div class="container">
+    <h2>🌸 Aplikasi Metode Newton–Raphson 🌸</h2>
+
+    <div class="grid-form">
+      <div>
+        <label>Fungsi f(x)</label>
+        <input type="text" id="fx" value="x^3 - 2*x - 5" placeholder="Contoh: x^3 - 2*x - 5">
+        <div class="hint">Mendukung: ^, sin(x), cos(x), exp(x), log(x), sqrt(x)</div>
+      </div>
+      <div>
+        <label>Turunan f'(x) <span class="optional">(Opsional: otomatis jika kosong)</span></label>
+        <input type="text" id="dfx" value="3*x^2 - 2" placeholder="Kosongkan untuk turunan otomatis">
+        <div class="hint">Biarkan kosong agar dihitung otomatis oleh sistem</div>
+      </div>
+    </div>
+
+    <div class="grid-form">
+      <div>
+        <label>Tebakan Awal (x₀)</label>
+        <input type="number" id="x0" step="any" value="2">
+      </div>
+      <div>
+        <label>Toleransi Error</label>
+        <input type="number" id="tol" step="any" value="0.0001">
+      </div>
+    </div>
+
+    <label>Iterasi Maksimum</label>
+    <input type="number" id="maxIter" value="100" min="1" max="1000">
+
+    <button onclick="hitung()">Hitung Akar</button>
+
+    <div id="hasil"></div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Iterasi</th>
+            <th>xᵢ</th>
+            <th>f(xᵢ)</th>
+            <th>f'(xᵢ)</th>
+            <th>Error |xᵢ₊₁ - xᵢ|</th>
+          </tr>
+        </thead>
+        <tbody id="tabel"></tbody>
+      </table>
+    </div>
+
+    <h3 class="chart-title">📈 Grafik Error vs Iterasi</h3>
+    <canvas id="grafikError"></canvas>
+
+    <h3 class="chart-title">📉 Grafik Nilai x vs Iterasi</h3>
+    <canvas id="grafikX"></canvas>
+
+    <div class="footer">
+      Metode Numerik • Newton-Raphson Berbasis Web
+    </div>
+  </div>
+
+  <!-- Menghubungkan ke file JavaScript eksternal -->
+  <script src="script.js"></script>
+</body>
+</html>
